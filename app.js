@@ -295,7 +295,7 @@
             heroDlBtn.setAttribute('download', best.filename);
           } else {
             heroDlBtn.textContent = `Download for ${platform.label}`;
-            heroDlBtn.setAttribute('href', 'download/');
+            heroDlBtn.setAttribute('href', '/download');
             heroDlBtn.removeAttribute('download');
           }
         }

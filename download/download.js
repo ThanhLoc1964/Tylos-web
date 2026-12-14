@@ -40,7 +40,7 @@
     if ((proto === 'http:' || proto === 'https:') && host !== '127.0.0.1' && host !== 'localhost') {
       return window.location.origin;
     }
-    return 'https://tylos.vercel.app';
+    return 'https://tylos-web.vercel.app';
   };
 
   const getCliCommands = () => {

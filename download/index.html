@@ -6,27 +6,27 @@
   <meta name="theme-color" content="#f3f4f6">
   <title>Download Tylos — Windows, macOS &amp; Linux</title>
   <meta name="description" content="Download Tylos, the native Rust & GPUI code editor and multi-agent worktree orchestrator, for Windows (.exe / Portable .zip), macOS (Apple Silicon & Intel .dmg), and Linux (AppImage, .deb, .tar.gz).">
-  <link rel="icon" href="../assets/tylos.ico" sizes="any">
-  <link rel="icon" href="../assets/tylos-logo.png" type="image/png">
+  <link rel="icon" href="/assets/tylos.ico" sizes="any">
+  <link rel="icon" href="/assets/tylos-logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="download.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/download/download.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header wrap">
     <nav class="site-nav" aria-label="Primary">
-      <a class="brand" href="../" aria-label="Tylos home">
-        <img src="../assets/tylos-logo.png" width="28" height="28" alt="" decoding="async">
+      <a class="brand" href="/" aria-label="Tylos home">
+        <img src="/assets/tylos-logo.png" width="28" height="28" alt="" decoding="async">
         <span>Tylos</span>
       </a>
       <ul class="nav-links" id="nav-links">
-        <li><a class="link" href="../#workspace">Workspace</a></li>
-        <li><a class="link" href="../#architecture">Architecture</a></li>
+        <li><a class="link" href="/#workspace">Workspace</a></li>
+        <li><a class="link" href="/#architecture">Architecture</a></li>
         <li><a class="link" href="#platforms">All Platforms</a></li>
         <li><a class="link" href="#verify">Checksums</a></li>
         <li><a class="link" href="#faq">Questions</a></li>
@@ -41,13 +41,13 @@
   <div class="mobile-drawer" id="mobile-drawer" hidden>
     <div class="mobile-drawer__top wrap">
       <span class="brand">
-        <img src="../assets/tylos-logo.png" width="28" height="28" alt="" decoding="async">
+        <img src="/assets/tylos-logo.png" width="28" height="28" alt="" decoding="async">
         <span>Tylos</span>
       </span>
       <button class="menu-btn" type="button" data-close-drawer>Close</button>
     </div>
     <ul class="mobile-drawer__list wrap">
-      <li><a href="../" data-close-drawer>Overview</a></li>
+      <li><a href="/" data-close-drawer>Overview</a></li>
       <li><a href="#platforms" data-close-drawer>All Platforms</a></li>
       <li><a href="#verify" data-close-drawer>Checksums &amp; Notes</a></li>
       <li><a href="#faq" data-close-drawer>Questions</a></li>
@@ -71,7 +71,7 @@
           </p>
 
           <div class="hero__actions" data-load style="--d:400ms">
-            <a class="button" id="primary-dl-btn" href="../downloads/Tylos-Portable-win64.zip" download="Tylos-Portable-win64.zip">
+            <a class="button" id="primary-dl-btn" href="/downloads/Tylos-Portable-win64.zip" download="Tylos-Portable-win64.zip">
               Download for Windows (x64)
             </a>
             <button type="button" class="dl-ghost-btn" id="primary-sha-btn" data-copy="53403863ee061a7c1c1bb03bab377e48aad368209a3ea98c617d194b5289aeac">
@@ -100,7 +100,7 @@
 
               <div class="ui-cli-panel" data-cli-panel="windows">
                 <div class="ui-breadcrumb">Windows 10 / 11 x64 · Zero Administrator prompt (HKCU)</div>
-                <pre class="ui-code"><code id="cli-cmd-windows"><span class="tok-fn">PS&gt;</span> irm https://tylos.vercel.app/install.ps1 | iex</code></pre>
+                <pre class="ui-code"><code id="cli-cmd-windows"><span class="tok-fn">PS&gt;</span> irm https://tylos-web.vercel.app/install.ps1 | iex</code></pre>
                 <div class="ui-cli-alt">
                   <span class="ui-cli-label">Or via WinGet (after publication):</span>
                   <code id="cli-alt-windows">winget install Tylos.Tylos</code>
@@ -109,7 +109,7 @@
 
               <div class="ui-cli-panel" data-cli-panel="macos" hidden>
                 <div class="ui-breadcrumb">macOS 12+ · Apple Silicon (arm64) &amp; Intel (x64)</div>
-                <pre class="ui-code"><code id="cli-cmd-macos"><span class="tok-fn">$</span> curl -fsSL https://tylos.vercel.app/install.sh | sh</code></pre>
+                <pre class="ui-code"><code id="cli-cmd-macos"><span class="tok-fn">$</span> curl -fsSL https://tylos-web.vercel.app/install.sh | sh</code></pre>
                 <div class="ui-cli-alt">
                   <span class="ui-cli-label">Or via Homebrew Cask:</span>
                   <code id="cli-alt-macos">brew install --cask tylos</code>
@@ -118,7 +118,7 @@
 
               <div class="ui-cli-panel" data-cli-panel="linux" hidden>
                 <div class="ui-breadcrumb">Ubuntu, Debian, Fedora, Arch · Wayland / X11 + Vulkan</div>
-                <pre class="ui-code"><code id="cli-cmd-linux"><span class="tok-fn">$</span> curl -fsSL https://tylos.vercel.app/install.sh | sh</code></pre>
+                <pre class="ui-code"><code id="cli-cmd-linux"><span class="tok-fn">$</span> curl -fsSL https://tylos-web.vercel.app/install.sh | sh</code></pre>
                 <div class="ui-cli-alt">
                   <span class="ui-cli-label">Debian / Ubuntu native package:</span>
                   <code id="cli-alt-linux">sudo apt install ./Tylos-linux-x64.deb</code>
@@ -180,7 +180,7 @@
               </div>
               <div class="dl-row__meta nums small">13.7 MB</div>
               <div class="dl-row__actions">
-                <a class="button" href="../downloads/Tylos-Portable-win64.zip" download="Tylos-Portable-win64.zip">Download ZIP</a>
+                <a class="button" href="/downloads/Tylos-Portable-win64.zip" download="Tylos-Portable-win64.zip">Download ZIP</a>
               </div>
             </div>
           </div>
@@ -198,11 +198,11 @@
               Every GitHub Release publishes a SHA-256 checksum manifest alongside a machine-readable release feed consumed by Tylos’s built-in updater.
             </p>
             <div class="dl-verify-links">
-              <a class="button button--paper" id="verify-manifest-link" href="../releases/latest.json">Inspect latest.json</a>
+              <a class="button button--paper" id="verify-manifest-link" href="/releases/latest.json">Inspect latest.json</a>
               <a class="link-plain dl-verify-ext" id="verify-github-link" href="#platforms">GitHub Releases</a>
             </div>
             <figure class="dl-verify-plate drift-frame">
-              <img class="drift-img" src="../assets/black-and-white-architecture-24031268980.jpg" width="1920" height="1280" alt="Curved brushed stainless steel architectural panels in monochrome light" loading="lazy" decoding="async">
+              <img class="drift-img" src="/assets/black-and-white-architecture-24031268980.jpg" width="1920" height="1280" alt="Curved brushed stainless steel architectural panels in monochrome light" loading="lazy" decoding="async">
             </figure>
           </div>
 
@@ -222,7 +222,7 @@
 <span class="tok-fn">sha256sum</span> -c SHA256SUMS.txt --ignore-missing</code></pre>
             </div>
             <figure class="dl-verify-plate dl-verify-plate--wide drift-frame">
-              <img class="drift-img" src="../assets/concrete-42816801314.jpg" width="1920" height="1440" alt="Monolithic concrete towers framed against high-contrast clouds" loading="lazy" decoding="async">
+              <img class="drift-img" src="/assets/concrete-42816801314.jpg" width="1920" height="1440" alt="Monolithic concrete towers framed against high-contrast clouds" loading="lazy" decoding="async">
             </figure>
           </div>
         </div>
@@ -310,9 +310,9 @@
 
       <div class="f-tile f-tile--nav" data-reveal>
         <ul class="f-nav-list">
-          <li><a class="link" href="../">Overview</a></li>
-          <li><a class="link" href="../#workspace">Workspace</a></li>
-          <li><a class="link" href="../#architecture">Architecture</a></li>
+          <li><a class="link" href="/">Overview</a></li>
+          <li><a class="link" href="/#workspace">Workspace</a></li>
+          <li><a class="link" href="/#architecture">Architecture</a></li>
           <li><a class="link" href="#platforms">All Platforms</a></li>
           <li><a class="link" href="#verify">Checksums</a></li>
           <li><a class="link" href="#faq">Questions</a></li>
@@ -346,7 +346,7 @@
     </div>
   </footer>
 
-  <script src="../release-config.js" defer></script>
-  <script src="download.js" defer></script>
+  <script src="/release-config.js" defer></script>
+  <script src="/download/download.js" defer></script>
 </body>
 </html>
