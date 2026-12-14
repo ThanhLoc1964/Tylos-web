@@ -13,7 +13,7 @@
 
   const CONFIG = Object.assign(
     {
-      githubRepo: '',
+      githubRepo: 'ThanhLoc1964/Tylos',
       fallbackManifestUrl: '/releases/latest.json',
       homebrewTap: '',
       wingetId: 'Tylos.Tylos',
