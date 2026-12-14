@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f4f6">
+  <title>Tylos: Native Rust IDE for Code and Parallel Agents</title>
+  <meta name="description" content="Tylos is a 100% native Rust and GPUI code editor that starts in under 150 ms, manages multi-repo Git workspaces, and orchestrates AI agents in isolated worktrees.">
+  <link rel="icon" href="assets/tylos.ico" sizes="any">
+  <link rel="icon" href="assets/tylos-logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header wrap">
+    <nav class="site-nav" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Tylos home">
+        <img src="assets/tylos-logo.png" width="28" height="28" alt="" decoding="async">
+        <span>Tylos</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a class="link" href="#workspace">Workspace</a></li>
+        <li><a class="link" href="#architecture">Architecture</a></li>
+        <li><a class="link" href="#compare">Compare</a></li>
+        <li><a class="link" href="#faq">Questions</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="button nav-cta" href="download/">Download</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer__top wrap">
+      <span class="brand">
+        <img src="assets/tylos-logo.png" width="28" height="28" alt="" decoding="async">
+        <span>Tylos</span>
+      </span>
+      <button class="menu-btn" type="button" data-close-drawer>Close</button>
+    </div>
+    <ul class="mobile-drawer__list wrap">
+      <li><a href="#workspace" data-close-drawer>Workspace</a></li>
+      <li><a href="#memory" data-close-drawer>Memory Budget</a></li>
+      <li><a href="#architecture" data-close-drawer>Architecture</a></li>
+      <li><a href="#compare" data-close-drawer>Compare</a></li>
+      <li><a href="download/" data-close-drawer>Download</a></li>
+      <li><a href="#faq" data-close-drawer>Questions</a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+    <!-- HERO: Fragment on a shaped stage -->
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero__grid grid">
+        <div class="hero__copy">
+          <h1 id="hero-title" class="display lines">
+            <span class="line"><span data-line style="--i:0">RUST IDE FOR</span></span>
+            <span class="line"><span data-line style="--i:1">CODE &amp; AGENTS</span></span>
+          </h1>
+          <p class="hero__sub lead" data-load style="--d:320ms">
+            Tylos opens in under 150&nbsp;ms on GPUI, edits ten Git repositories together, and runs AI agents in isolated worktrees.
+          </p>
+          <div class="hero__actions" data-load style="--d:420ms">
+            <a class="button" id="hero-download-btn" href="download/">Download for Windows</a>
+            <a class="link-plain hero__secondary" href="download/">All platforms (Win · macOS · Linux)</a>
+          </div>
+          <p class="hero__meta small muted" id="hero-download-meta" data-load style="--d:500ms">
+            Windows (.exe &amp; Portable .zip), macOS (.dmg arm64/x64), and Linux (AppImage &amp; .deb) — zero Electron.
+          </p>
+        </div>
+
+        <div class="hero__stage-wrap" data-load style="--d:200ms">
+          <div class="hero__stage">
+            <div class="ui-fragment ui-hero" data-ui data-ui-theme="obsidian" aria-label="Interactive Tylos editor and agent permission fragment">
+              <div class="ui-topbar">
+                <div class="ui-tabs" role="tablist" aria-label="Hero workspace tabs">
+                  <button type="button" class="ui-tab" role="tab" aria-selected="true" data-hero-tab="editor">orchestrator.rs</button>
+                  <button type="button" class="ui-tab" role="tab" aria-selected="false" data-hero-tab="mission">Mission Control</button>
+                </div>
+                <span class="ui-shortcut">Ctrl+Shift+A</span>
+              </div>
+
+              <div class="ui-hero-body" data-hero-panel="editor">
+                <div class="ui-code-pane">
+                  <div class="ui-breadcrumb">services / runner / src / orchestrator.rs</div>
+                  <pre class="ui-code"><code><span class="ui-ln">41</span><span class="ui-g"></span><span class="tok-kw">pub async fn</span> <span class="tok-fn">launch_fan_out</span>(
+<span class="ui-ln">42</span><span class="ui-g"></span>    project: &amp;<span class="tok-ty">ProjectEntry</span>,
+<span class="ui-ln">43</span><span class="ui-g ui-g-add"></span>    profiles: &amp;[<span class="tok-ty">String</span>],
+<span class="ui-ln">44</span><span class="ui-g ui-g-add"></span>    base_branch: &amp;<span class="tok-ty">str</span>,
+<span class="ui-ln">45</span><span class="ui-g"></span>) -&gt; <span class="tok-ty">Result</span>&lt;<span class="tok-ty">FanOutRun</span>&gt; {
+<span class="ui-ln">46</span><span class="ui-g ui-g-mod"></span>    <span class="tok-kw">let</span> worktree = <span class="tok-fn">create_worktree</span>(project, base_branch)?;
+<span class="ui-ln">47</span><span class="ui-g ui-g-add"></span>    <span class="tok-fn">link_ntfs_junctions</span>(&amp;worktree, &amp;[<span class="tok-str">"node_modules"</span>, <span class="tok-str">".venv"</span>])?;
+<span class="ui-ln">48</span><span class="ui-g"></span>    <span class="tok-ty">AgentEventBus</span>::<span class="tok-fn">spawn_isolated</span>(worktree, profiles).<span class="tok-kw">await</span>
+<span class="ui-ln">49</span><span class="ui-g"></span>}</code></pre>
+                </div>
+
+                <div class="ui-gate" id="hero-gate">
+                  <div class="ui-gate__head">
+                    <span class="ui-gate__agent">claude-acp</span>
+                    <span class="ui-gate__branch">wt/pipe-reconnect</span>
+                  </div>
+                  <p class="ui-gate__cmd"><code>cargo test -p ipc-core --test reconnect_pipe</code></p>
+                  <div class="ui-gate__actions">
+                    <button type="button" class="ui-btn ui-btn--primary" data-hero-approve="once">Approve Once</button>
+                    <button type="button" class="ui-btn" data-hero-approve="always">Approve Always</button>
+                    <button type="button" class="ui-btn" data-hero-approve="reject">Reject</button>
+                  </div>
+                  <p class="ui-gate__status" id="hero-gate-status" aria-live="polite">Awaiting permission in isolated worktree</p>
+                </div>
+              </div>
+
+              <div class="ui-hero-body" data-hero-panel="mission" hidden>
+                <div class="ui-inbox-mini">
+                  <div class="ui-inbox-row is-selected">
+                    <div>
+                      <span class="ui-inbox-title">Fix Named Pipe ERROR_PIPE_BUSY race</span>
+                      <span class="ui-inbox-sub">ipc-core · claude-acp · wt/pipe-reconnect</span>
+                    </div>
+                    <span class="ui-diff-count"><span class="ui-pos">+84</span> <span class="ui-neg">-19</span></span>
+                  </div>
+                  <div class="ui-inbox-row">
+                    <div>
+                      <span class="ui-inbox-title">Add Vulkan 30s VRAM idle unload test</span>
+                      <span class="ui-inbox-sub">inference · codex-acp · wt/vram-unload</span>
+                    </div>
+                    <span class="ui-diff-count"><span class="ui-pos">+112</span> <span class="ui-neg">-14</span></span>
+                  </div>
+                  <div class="ui-inbox-row">
+                    <div>
+                      <span class="ui-inbox-title">DAP codelldb breakpoint column mapping</span>
+                      <span class="ui-inbox-sub">debugger · ollama · wt/dap-cols</span>
+                    </div>
+                    <span class="ui-diff-count"><span class="ui-pos">+46</span> <span class="ui-neg">-8</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ui-statusbar">
+                <span>GPUI DirectX</span>
+                <span>120&nbsp;FPS</span>
+                <span class="nums">58&nbsp;MB RAM</span>
+                <span>tylosd connected</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: SHOWCASE: Live demo with controls (62/38 split) -->
+    <section class="section showcase wrap" id="workspace" aria-labelledby="showcase-title">
+      <div class="showcase__head" data-reveal>
+        <h2 id="showcase-title" class="head">Switch modes, keep your place</h2>
+        <p class="showcase__lead">
+          Press Ctrl+Shift+A inside Tylos to flip between GPU-rendered multi-repo editing, a unified multi-project agent inbox, and side-by-side worktree diffs.
+        </p>
+      </div>
+
+      <div class="showcase__panel" data-reveal>
+        <div class="showcase__demo-col">
+          <div class="ui-fragment ui-workspace" id="live-workspace" data-ui data-ui-theme="obsidian" data-ui-gutter="on" data-ui-daemon="on" data-ui-vram="on" style="--ui-font-size: 14px;" aria-label="Live interactive Tylos dual workspace">
+            <div class="ui-shell">
+              <div class="ui-rail" aria-hidden="true">
+                <span class="ui-rail-btn" data-rail-active="code" title="Explorer">E</span>
+                <span class="ui-rail-btn" data-rail-active="mission" title="Mission Control">M</span>
+                <span class="ui-rail-btn" data-rail-active="fanout" title="Fan-Out Diff">D</span>
+                <span class="ui-rail-sep"></span>
+                <span class="ui-rail-btn" title="Multi-Repo Git">G</span>
+                <span class="ui-rail-btn" title="Debug Adapter">B</span>
+              </div>
+
+              <div class="ui-main">
+                <div class="ui-topbar">
+                  <div class="ui-tabs" role="tablist" aria-label="Workspace mode preview">
+                    <button type="button" class="ui-tab" role="tab" aria-selected="true" data-ws-tab="code">Code Mode</button>
+                    <button type="button" class="ui-tab" role="tab" aria-selected="false" data-ws-tab="mission">Mission Control</button>
+                    <button type="button" class="ui-tab" role="tab" aria-selected="false" data-ws-tab="fanout">Fan-Out Diff</button>
+                  </div>
+                  <span class="ui-tier-readout" id="ws-tier-badge">Tier 1 · ACP</span>
+                </div>
+
+                <!-- CODE MODE VIEW -->
+                <div class="ui-view" data-ws-view="code">
+                  <div class="ui-split-editor">
+                    <div class="ui-tree">
+                      <div class="ui-tree-repo is-active">core-api <span class="ui-tree-count">3 M</span></div>
+                      <div class="ui-tree-file is-selected">worktree.rs <span class="ui-git-m">M</span></div>
+                      <div class="ui-tree-file">session.rs <span class="ui-git-a">A</span></div>
+                      <div class="ui-tree-file">router.rs</div>
+                      <div class="ui-tree-repo">web-client <span class="ui-tree-count">1 A</span></div>
+                      <div class="ui-tree-file">index.html <span class="ui-git-a">A</span></div>
+                      <div class="ui-tree-repo">ui-kit <span class="ui-tree-count">clean</span></div>
+                    </div>
+                    <div class="ui-code-wrap">
+                      <div class="ui-breadcrumb">core-api / src / worktree.rs · main</div>
+                      <pre class="ui-code" id="ws-code-block"><code><span class="ui-ln">112</span><span class="ui-g"></span><span class="tok-kw">pub fn</span> <span class="tok-fn">remove_worktree_safe</span>(path: &amp;<span class="tok-ty">Path</span>) -&gt; <span class="tok-ty">Result</span>&lt;()&gt; {
+<span class="ui-ln">113</span><span class="ui-g ui-g-add"></span>    <span class="tok-kw">for</span> dir <span class="tok-kw">in</span> [<span class="tok-str">"node_modules"</span>, <span class="tok-str">".venv"</span>] {
+<span class="ui-ln">114</span><span class="ui-g ui-g-add"></span>        <span class="tok-kw">let</span> junction = path.<span class="tok-fn">join</span>(dir);
+<span class="ui-ln">115</span><span class="ui-g ui-g-mod"></span>        <span class="tok-kw">if</span> <span class="tok-fn">is_reparse_point</span>(&amp;junction) {
+<span class="ui-ln">116</span><span class="ui-g ui-g-add"></span>            std::fs::<span class="tok-fn">remove_dir</span>(&amp;junction)?;
+<span class="ui-ln">117</span><span class="ui-g"></span>        }
+<span class="ui-ln">118</span><span class="ui-g"></span>    }
+<span class="ui-ln">119</span><span class="ui-g"></span>    <span class="tok-fn">git_worktree_remove</span>(path)
+<span class="ui-ln">120</span><span class="ui-g"></span>}</code></pre>
+                      <div class="ui-terminal-strip">
+                        <span class="ui-term-prompt">ConPTY</span>
+                        <span id="ws-term-line">cargo test -p core-api -- 14 passed in 0.41s</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- MISSION CONTROL VIEW -->
+                <div class="ui-view" data-ws-view="mission" hidden>
+                  <div class="ui-mission">
+                    <div class="ui-mission-group">
+                      <div class="ui-group-title">Needs Attention</div>
+                      <div class="ui-task-card is-selected">
+                        <div class="ui-task-top">
+                          <span class="ui-task-name">Unlink NTFS junctions before worktree prune</span>
+                          <span class="ui-diff-count"><span class="ui-pos">+68</span> <span class="ui-neg">-12</span></span>
+                        </div>
+                        <div class="ui-task-meta" id="ws-mission-meta">core-api · wt/ntfs-junction-guard · claude-acp</div>
+                        <div class="ui-task-actions">
+                          <button type="button" class="ui-btn ui-btn--primary" id="ws-approve-btn">Approve tool call</button>
+                          <button type="button" class="ui-btn" id="ws-open-editor-btn">Open in Editor</button>
+                        </div>
+                        <div class="ui-task-log" id="ws-mission-log" aria-live="polite">Pending fs/write on core-api/src/worktree.rs</div>
+                      </div>
+                    </div>
+                    <div class="ui-mission-group">
+                      <div class="ui-group-title">Ready for Review</div>
+                      <div class="ui-inbox-row">
+                        <div>
+                          <span class="ui-inbox-title">Stream SSE tool_calls reassembly for OpenAI</span>
+                          <span class="ui-inbox-sub">ai-gateway · wt/sse-tools · codex-acp</span>
+                        </div>
+                        <span class="ui-diff-count"><span class="ui-pos">+149</span> <span class="ui-neg">-31</span></span>
+                      </div>
+                      <div class="ui-inbox-row">
+                        <div>
+                          <span class="ui-inbox-title">Reconcile orphaned daemon tasks on cold boot</span>
+                          <span class="ui-inbox-sub">worker-svc · wt/reconcile · gemini-acp</span>
+                        </div>
+                        <span class="ui-diff-count"><span class="ui-pos">+94</span> <span class="ui-neg">-27</span></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- FAN-OUT DIFF VIEW -->
+                <div class="ui-view" data-ws-view="fanout" hidden>
+                  <div class="ui-fanout">
+                    <div class="ui-fanout-bar">
+                      <span>Compare 2 worktrees against merge-base main</span>
+                      <button type="button" class="ui-btn ui-btn--primary" id="ws-winner-btn">Pick claude-acp &amp; Squash</button>
+                    </div>
+                    <div class="ui-fanout-cols">
+                      <div class="ui-fanout-col is-winner">
+                        <div class="ui-fanout-head">claude-acp <span class="ui-pos">+68</span> <span class="ui-neg">-12</span></div>
+                        <pre class="ui-code"><code><span class="ui-diff-add">+ if is_reparse_point(&amp;junction) {</span>
+<span class="ui-diff-add">+     std::fs::remove_dir(&amp;junction)?;</span>
+<span class="ui-diff-add">+ }</span>
+<span class="ui-diff-ctx">  git_worktree_remove(path)</span></code></pre>
+                        <div class="ui-annotation">
+                          worktree.rs:115: Unlinks reparse point without touching base node_modules.
+                        </div>
+                      </div>
+                      <div class="ui-fanout-col">
+                        <div class="ui-fanout-head">codex-acp <span class="ui-pos">+94</span> <span class="ui-neg">-38</span></div>
+                        <pre class="ui-code"><code><span class="ui-diff-del">- remove_dir_all(path)?;</span>
+<span class="ui-diff-add">+ cmd_rmdir_junction(path)?;</span>
+<span class="ui-diff-add">+ git_worktree_prune(repo)?;</span>
+<span class="ui-diff-ctx">  Ok(())</span></code></pre>
+                        <div class="ui-annotation">
+                          worktree.rs:118: Shells out to cmd.exe instead of Win32 remove_dir.
+                        </div>
+                      </div>
+                    </div>
+                    <div class="ui-task-log" id="ws-fanout-status" aria-live="polite">Both worktrees pass cargo test. Ready to merge winner and prune loser branch.</div>
+                  </div>
+                </div>
+
+                <div class="ui-statusbar">
+                  <span id="ws-status-daemon">tylosd: \\.\pipe\tylosd</span>
+                  <span id="ws-status-vram">VRAM: 0&nbsp;MB (30s idle unload)</span>
+                  <span id="ws-status-gutter">Git gutter: active</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a class="link-plain showcase__panel-link" href="download/">Open full download hub (Windows, macOS &amp; Linux)</a>
+        </div>
+
+        <div class="showcase__controls" aria-label="Live workspace controls">
+          <div class="ctrl-row">
+            <span class="ctrl-name">Workspace</span>
+            <div class="ctrl-group" role="group" aria-label="Workspace mode">
+              <button type="button" class="ctrl-opt" aria-pressed="true" data-ctrl-mode="code">Code</button>
+              <button type="button" class="ctrl-opt" aria-pressed="false" data-ctrl-mode="mission">Mission</button>
+              <button type="button" class="ctrl-opt" aria-pressed="false" data-ctrl-mode="fanout">Fan-Out</button>
+            </div>
+          </div>
+
+          <div class="ctrl-row">
+            <span class="ctrl-name">Theme preset</span>
+            <div class="ctrl-group" role="group" aria-label="Tylos theme preset">
+              <button type="button" class="ctrl-opt" aria-pressed="true" data-ctrl-theme="obsidian">Obsidian</button>
+              <button type="button" class="ctrl-opt" aria-pressed="false" data-ctrl-theme="midnight">Midnight</button>
+              <button type="button" class="ctrl-opt" aria-pressed="false" data-ctrl-theme="nord">Nord</button>
+              <button type="button" class="ctrl-opt" aria-pressed="false" data-ctrl-theme="light">Light</button>
+            </div>
+          </div>
+
+          <div class="ctrl-row">
+            <span class="ctrl-name">Agent tier</span>
+            <div class="ctrl-group" role="group" aria-label="Agent runtime tier">
+              <button type="button" class="ctrl-opt" aria-pressed="true" data-ctrl-tier="acp">ACP</button>
+              <button type="button" class="ctrl-opt" aria-pressed="false" data-ctrl-tier="pty">ConPTY</button>
+              <button type="button" class="ctrl-opt" aria-pressed="false" data-ctrl-tier="native">Local AI</button>
+            </div>
+          </div>
+
+          <div class="ctrl-row">
+            <label class="ctrl-name" for="ctrl-daemon">Daemon tylosd</label>
+            <input class="ctrl-toggle" id="ctrl-daemon" type="checkbox" checked>
+          </div>
+
+          <div class="ctrl-row ctrl-extra">
+            <label class="ctrl-name" for="ctrl-gutter">Git gutter bars</label>
+            <input class="ctrl-toggle" id="ctrl-gutter" type="checkbox" checked>
+          </div>
+
+          <div class="ctrl-row ctrl-extra">
+            <label class="ctrl-name" for="ctrl-vram">30s VRAM unload</label>
+            <input class="ctrl-toggle" id="ctrl-vram" type="checkbox" checked>
+          </div>
+
+          <div class="ctrl-row ctrl-extra">
+            <span class="ctrl-name">Editor font</span>
+            <div class="ctrl-stepper">
+              <button type="button" class="ctrl-step-btn" id="font-dec" aria-label="Decrease editor font size">−</button>
+              <span class="nums" id="font-val">14&nbsp;px</span>
+              <button type="button" class="ctrl-step-btn" id="font-inc" aria-label="Increase editor font size">+</button>
+            </div>
+          </div>
+
+          <button type="button" class="link-plain ctrl-more-btn" id="ctrl-more-btn" aria-expanded="false">Show more controls</button>
+        </div>
+      </div>
+
+      <p class="showcase__note small muted">
+        Every control on the right drives the live Tylos workspace beside it across all four built-in themes: Obsidian, Midnight, Nord, and Light.
+      </p>
+    </section>
+
+    <!-- SECTION 2: STATS: Figure set by a slider (statement, inverted obsidian field) -->
+    <section class="stats-field" id="memory" aria-labelledby="stats-title">
+      <div class="wrap stats-inner">
+        <div class="stats-top grid">
+          <div class="stats-control-col" data-reveal>
+            <h2 id="stats-title" class="head">How many repos stay open?</h2>
+            <div class="ui-slider-box" data-ui data-ui-theme="obsidian">
+              <div class="ui-slider-head">
+                <label for="repo-slider">Active Git repositories in workspace</label>
+                <span class="ui-slider-val nums" id="repo-count-label">10 repos</span>
+              </div>
+              <input id="repo-slider" class="ui-range" type="range" min="1" max="15" step="1" value="10" aria-describedby="memory-formula">
+              <div class="ui-slider-scale nums" aria-hidden="true">
+                <span>1 repo</span>
+                <span>5 repos</span>
+                <span>10 repos</span>
+                <span>15 repos</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-breakdown" data-reveal>
+            <p class="stats-detail-line">Cold window startup stays under 150&nbsp;ms on DirectX.</p>
+            <p class="stats-detail-line nums" id="memory-breakdown">22&nbsp;MB GPUI runtime plus 42&nbsp;MB indexed across 10 Git repositories and 5 editor tabs.</p>
+          </div>
+        </div>
+
+        <div class="stats-bottom">
+          <p class="stats-figure" aria-live="polite">
+            <span class="stats-number nums" id="ram-figure">64</span><span class="stats-unit">MB idle RAM</span>
+          </p>
+          <p class="stats-formula" id="memory-formula">
+            Calculated from Tylos’s 22&nbsp;MB native GPUI baseline plus 4.2&nbsp;MB per indexed repository, keeping ten-repo sessions inside the 40–80&nbsp;MB budget with 0&nbsp;MB AI VRAM after 30&nbsp;seconds idle.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HOW IT WORKS: Run-in column with sticky architectural plate -->
+    <section class="section workflow wrap" id="architecture" aria-labelledby="workflow-title">
+      <div class="grid workflow__grid">
+        <div class="workflow__aside">
+          <div class="workflow__sticky" data-reveal>
+            <h2 id="workflow-title" class="head">From prompt to merged branch</h2>
+            <figure class="arch-figure drift-frame">
+              <img class="drift-img" src="assets/black-and-white-architecture-24031268980.jpg" width="1920" height="1280" alt="Curved brushed stainless steel architectural panels in cool monochrome light" loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </div>
+
+        <div class="workflow__column">
+          <article class="stage" data-reveal>
+            <p class="stage__copy">
+              <strong>Dispatch from editor or shell.</strong> Start a task from the inline drawer with Ctrl+Shift+I, open Mission Control with Ctrl+Shift+A, or call the headless CLI directly. Three hybrid tiers normalize ACP servers like Claude Code, Codex, and Gemini CLI, managed ConPTY terminals, and native HTTP or local Vulkan models into one stream.
+            </p>
+            <div class="ui-fragment ui-evidence" data-ui data-ui-theme="obsidian">
+              <div class="ui-ev-bar"><span>tylos-cli</span><span>Named Pipe IPC</span></div>
+              <pre class="ui-code"><code><span class="tok-fn">$</span> tylos task start --project D:\src\core-api --profile claude-acp --base main \
+    <span class="tok-str">"Add retry backoff for Named Pipe reconnects"</span>
+<span class="ui-pos">task_7f4c</span> created worktree <span class="tok-ty">wt/pipe-backoff</span> · streaming NDJSON via tylosd</code></pre>
+            </div>
+          </article>
+
+          <article class="stage" data-reveal>
+            <p class="stage__copy">
+              <strong>Isolate work in a Git worktree.</strong> Every agent task checks out its own branch inside a short deterministic path under LocalAppData. Tylos copies environment files and links node_modules or virtual environments through NTFS junctions so parallel branches open instantly without deep-copying gigabytes of dependencies.
+            </p>
+            <div class="ui-fragment ui-evidence" data-ui data-ui-theme="obsidian">
+              <div class="ui-ev-bar"><span>Worktree Registry</span><span>3 active branches</span></div>
+              <div class="ui-wt-list">
+                <div class="ui-wt-row is-selected">
+                  <span class="ui-wt-branch">wt/pipe-backoff</span>
+                  <span class="ui-wt-path">worktrees\9a3e4c1b\7f4c</span>
+                  <span class="ui-wt-tag">NTFS junction</span>
+                </div>
+                <div class="ui-wt-row">
+                  <span class="ui-wt-branch">wt/vram-unload</span>
+                  <span class="ui-wt-path">worktrees\9a3e4c1b\4b18</span>
+                  <span class="ui-wt-tag">LSP deferred</span>
+                </div>
+                <div class="ui-wt-row">
+                  <span class="ui-wt-branch">wt/dap-cols</span>
+                  <span class="ui-wt-path">worktrees\9a3e4c1b\2c91</span>
+                  <span class="ui-wt-tag">Ready to merge</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="stage" data-reveal>
+            <p class="stage__copy">
+              <strong>Review every hunk before merge.</strong> Fan out a single prompt across two or three agent profiles, inspect merge-base diffs side by side, and attach persisted inline annotations to exact file lines. Send review notes back to the agent or pick the winner to squash, rebase, and prune losing worktrees cleanly.
+            </p>
+            <div class="ui-fragment ui-evidence" data-ui data-ui-theme="obsidian">
+              <div class="ui-ev-bar"><span>Diff Review</span><span>services/ipc-core/src/server.rs</span></div>
+              <pre class="ui-code"><code><span class="ui-diff-del">- let server = ServerOptions::new().create(&amp;pipe)?;</span>
+<span class="ui-diff-add">+ let next = ServerOptions::new().create(&amp;pipe)?;</span>
+<span class="ui-diff-add">+ tokio::spawn(handle_client(connected, tx.clone()));</span></code></pre>
+              <div class="ui-annotation">Line 64 · Resolved: pre-creating the next pipe prevents ERROR_PIPE_BUSY during concurrent CLI calls.</div>
+            </div>
+          </article>
+
+          <article class="stage" data-reveal>
+            <p class="stage__copy">
+              <strong>Commit locally and release VRAM.</strong> Press Ctrl+Alt+G to stream a commit message from Ollama on localhost or Tylos’s managed Vulkan and CPU llama-server sidecar. Thirty seconds after the final token completes, Tylos unloads weights back to zero megabytes while tylosd keeps background tasks alive across window restarts.
+            </p>
+            <figure class="stage__photo drift-frame">
+              <img class="drift-img" src="assets/shades-lisbon.jpg" width="1920" height="1280" alt="Repeating modular louvers across a monochrome architectural facade" loading="lazy" decoding="async">
+            </figure>
+            <div class="ui-fragment ui-evidence ui-evidence--tight" data-ui data-ui-theme="obsidian">
+              <div class="ui-ev-bar"><span>Local AI Sidecar</span><span class="ui-pos">0&nbsp;MB VRAM idle</span></div>
+              <div class="ui-sidecar-row">
+                <span>Backend: Vulkan + AVX2 fallback</span>
+                <span>Idle unload: 30&nbsp;s</span>
+                <span>Commit latency: &lt;&nbsp;1.5&nbsp;s</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FEATURES: Comparison set as text (no lines, no checkmarks) -->
+    <section class="section compare wrap" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title" class="head compare__heading" data-reveal>Built native, not wrapped</h2>
+
+      <div class="compare-table" role="table" aria-label="Comparison between Tylos, Electron AI IDEs, and Terminal CLI Agents">
+        <div class="compare-head" role="row">
+          <div class="compare-cap" role="columnheader">Capability</div>
+          <div class="compare-col compare-col--featured" role="columnheader">Tylos</div>
+          <div class="compare-col" role="columnheader">Electron AI IDEs</div>
+          <div class="compare-col" role="columnheader">Terminal CLI Agents</div>
+        </div>
+
+        <div class="compare-row" role="row" data-reveal>
+          <div class="compare-cap" role="rowheader">Cold startup</div>
+          <div class="compare-col compare-col--featured" role="cell" data-col="Tylos">Under 150&nbsp;ms on DirectX</div>
+          <div class="compare-col" role="cell" data-col="Electron AI IDEs">1.5 to 4&nbsp;seconds</div>
+          <div class="compare-col" role="cell" data-col="Terminal CLI Agents">Instant inside shell</div>
+        </div>
+
+        <div class="compare-row is-alt" role="row" data-reveal>
+          <div class="compare-cap" role="rowheader">Idle RAM across ten repos</div>
+          <div class="compare-col compare-col--featured" role="cell" data-col="Tylos">40 to 80&nbsp;MB total</div>
+          <div class="compare-col" role="cell" data-col="Electron AI IDEs">1.2 to 2.8&nbsp;GB</div>
+          <div class="compare-col" role="cell" data-col="Terminal CLI Agents">80 to 300&nbsp;MB per tab</div>
+        </div>
+
+        <div class="compare-row" role="row" data-reveal>
+          <div class="compare-cap" role="rowheader">Multi-repo source control</div>
+          <div class="compare-col compare-col--featured" role="cell" data-col="Tylos">Five to fifteen repos together</div>
+          <div class="compare-col" role="cell" data-col="Electron AI IDEs">Single repo focus</div>
+          <div class="compare-col" role="cell" data-col="Terminal CLI Agents">Manual directory hops</div>
+        </div>
+
+        <div class="compare-row is-alt" role="row" data-reveal>
+          <div class="compare-cap" role="rowheader">Supported agent runtimes</div>
+          <div class="compare-col compare-col--featured" role="cell" data-col="Tylos">ACP, ConPTY, API, and local</div>
+          <div class="compare-col" role="cell" data-col="Electron AI IDEs">Vendor cloud models only</div>
+          <div class="compare-col" role="cell" data-col="Terminal CLI Agents">One CLI per session</div>
+        </div>
+
+        <div class="compare-row" role="row" data-reveal>
+          <div class="compare-cap" role="rowheader">Worktree fan-out compare</div>
+          <div class="compare-col compare-col--featured" role="cell" data-col="Tylos">Parallel compare and squash</div>
+          <div class="compare-col" role="cell" data-col="Electron AI IDEs">Manual branch switching</div>
+          <div class="compare-col" role="cell" data-col="Terminal CLI Agents">Custom shell scripts</div>
+        </div>
+
+        <div class="compare-row is-alt" role="row" data-reveal>
+          <div class="compare-cap" role="rowheader">Persistent background daemon</div>
+          <div class="compare-col compare-col--featured" role="cell" data-col="Tylos">Named Pipe and Unix socket</div>
+          <div class="compare-col" role="cell" data-col="Electron AI IDEs">Stops when window closes</div>
+          <div class="compare-col" role="cell" data-col="Terminal CLI Agents">Needs tmux or screen</div>
+        </div>
+
+        <div class="compare-row" role="row" data-reveal>
+          <div class="compare-cap" role="rowheader">Local GPU VRAM management</div>
+          <div class="compare-col compare-col--featured" role="cell" data-col="Tylos">Auto-unloads to 0&nbsp;MB in 30&nbsp;s</div>
+          <div class="compare-col" role="cell" data-col="Electron AI IDEs">Not built in</div>
+          <div class="compare-col" role="cell" data-col="Terminal CLI Agents">Manual model unload</div>
+        </div>
+
+        <div class="compare-row is-alt" role="row" data-reveal>
+          <div class="compare-cap" role="rowheader">Language intelligence</div>
+          <div class="compare-col compare-col--featured" role="cell" data-col="Tylos">30+ Tree-sitter, LSP, DAP</div>
+          <div class="compare-col" role="cell" data-col="Electron AI IDEs">Full extension catalog</div>
+          <div class="compare-col" role="cell" data-col="Terminal CLI Agents">Separate editor required</div>
+        </div>
+      </div>
+
+      <!-- Modular native engine strip paired with monochrome architecture -->
+      <div class="crates-strip grid" data-reveal>
+        <div class="crates-strip__body">
+          <h3 class="crates-strip__title">Modular Rust engine, one native binary</h3>
+          <p class="crates-strip__intro">
+            Built end to end in compiled Rust with DirectX and DirectWrite rendering. Open .tylos-workspace, .code-workspace, or .sublime-project files and keep VS&nbsp;Code shortcuts from the first keystroke.
+          </p>
+          <div class="crates-cols">
+            <div class="crates-col">
+              <p class="crates-col__label">Languages and code intelligence</p>
+              <p class="crates-col__list">
+                Incremental Tree-sitter highlighting for 30+ languages including Rust, TypeScript, Go, Python, C++, C#, Java, Kotlin, Swift, Zig, and SQL alongside full stdio LSP support.
+              </p>
+            </div>
+            <div class="crates-col">
+              <p class="crates-col__label">Debugging and daemon tooling</p>
+              <p class="crates-col__list">
+                Integrated ConPTY terminal, built-in DAP debugging for <code>codelldb</code>, <code>debugpy</code>, <code>dlv</code>, and <code>netcoredbg</code>, plus the persistent <code>tylosd</code> daemon and <code>tylos</code> CLI.
+              </p>
+            </div>
+          </div>
+        </div>
+        <figure class="crates-strip__media drift-frame">
+          <img class="drift-img" src="assets/concrete-42816801314.jpg" width="1920" height="1440" alt="Monolithic concrete towers framed against high-contrast clouds" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CTA: The action tile (3-tile full-bleed row) -->
+    <section class="section download-band" id="download" aria-labelledby="download-title">
+      <div class="action-board">
+        <div class="action-tile action-tile--photo drift-frame" aria-hidden="true">
+          <img class="drift-img" src="assets/black-and-white-facade-unsplash.jpg" width="1920" height="2400" alt="Symmetrical brutalist concrete facade rising against a black sky" loading="lazy" decoding="async">
+        </div>
+
+        <div class="action-tile action-tile--main" data-reveal>
+          <div class="action-main__top">
+            <h2 id="download-title" class="head">Download Tylos</h2>
+            <div class="dl-tabs" role="tablist" aria-label="Download format">
+              <button type="button" class="dl-tab" role="tab" aria-selected="true" data-dl-tab="portable">Windows Portable</button>
+              <button type="button" class="dl-tab" role="tab" aria-selected="false" data-dl-tab="installer">Windows Installer</button>
+              <button type="button" class="dl-tab" role="tab" aria-selected="false" data-dl-tab="unix">macOS &amp; Linux</button>
+            </div>
+          </div>
+
+          <div class="dl-panel" data-dl-panel="portable">
+            <p class="dl-copy">
+              Self-contained native DirectX archive for Windows x64. Extract anywhere and launch <code>tylos.exe</code> with no UAC prompt, no Electron, and no WebView2 dependency.
+            </p>
+            <div class="dl-actions">
+              <a class="button button--paper" id="band-portable-btn" href="downloads/Tylos-Portable-win64.zip" download="Tylos-Portable-win64.zip">Download Portable ZIP (13.7&nbsp;MB)</a>
+              <button type="button" class="dl-copy-btn" id="band-portable-sha" data-copy="53403863ee061a7c1c1bb03bab377e48aad368209a3ea98c617d194b5289aeac">Copy SHA-256</button>
+              <a class="link-plain" href="download/">All platforms</a>
+            </div>
+            <p class="dl-note small" id="band-portable-note">Windows 10 or 11 x64, DirectX&nbsp;11+, Release v0.1.0.</p>
+          </div>
+
+          <div class="dl-panel" data-dl-panel="installer" hidden>
+            <p class="dl-copy">
+              Per-user Windows Setup (<code>.exe</code>) installing <code>tylos</code>, <code>tylosd</code>, and <code>tylos-cli</code> into <code>%LOCALAPPDATA%\Programs\Tylos</code> with User PATH and Explorer right-click <strong>Open with Tylos</strong>.
+            </p>
+            <div class="dl-actions">
+              <a class="button button--paper" id="band-installer-btn" href="download/">Open Download Page</a>
+              <button type="button" class="dl-copy-btn" id="band-installer-sha" data-copy="irm https://tylos.vercel.app/install.ps1 | iex">Copy PowerShell 1-liner</button>
+            </div>
+            <p class="dl-note small" id="band-installer-note">Zero administrator privileges required. Includes Explorer context menu &amp; CLI.</p>
+          </div>
+
+          <div class="dl-panel" data-dl-panel="unix" hidden>
+            <p class="dl-copy">
+              Native Metal builds for macOS (Apple Silicon &amp; Intel <code>.dmg</code>) and Vulkan builds for Linux (<code>.AppImage</code>, <code>.deb</code>, <code>.tar.gz</code>) built automatically via GitHub Actions on every release tag.
+            </p>
+            <div class="dl-actions">
+              <a class="button button--paper" id="band-unix-btn" href="download/">Download for macOS &amp; Linux</a>
+              <button type="button" class="dl-copy-btn" data-copy="curl -fsSL https://tylos.vercel.app/install.sh | sh">Copy curl installer</button>
+            </div>
+            <p class="dl-note small">Shares the exact same Rust + GPUI engine and Unix domain socket tylosd daemon.</p>
+          </div>
+
+          <p class="dl-feedback small" id="dl-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="action-tile action-tile--mark">
+          <img src="assets/tylos-logo.png" width="128" height="128" alt="Tylos sculpted metallic emblem" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FAQ: Accordion of filled tiles -->
+    <section class="section faq wrap" id="faq" aria-labelledby="faq-title">
+      <div class="grid faq__grid">
+        <div class="faq__head-col">
+          <h2 id="faq-title" class="head faq__sticky" data-reveal>Questions engineers ask</h2>
+        </div>
+
+        <div class="faq__list">
+          <details class="faq-tile" name="tylos-faq" open data-reveal>
+            <summary class="faq-tile__q">
+              <span>Why Rust and GPUI instead of Electron?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-tile__a">
+              Electron boots a full Chromium runtime for every window, pushing multi-repo workspaces past a gigabyte of RAM. Tylos renders directly through DirectX and DirectWrite on GPUI, keeping cold startup under 150&nbsp;ms and idle memory between 40 and 80&nbsp;MB with ten repositories open.
+            </p>
+          </details>
+
+          <details class="faq-tile" name="tylos-faq" data-reveal>
+            <summary class="faq-tile__q">
+              <span>Do I need an API key or Ollama?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-tile__a">
+              No. Every editor feature, multi-repo Git panel, LSP client, and debugger works completely offline without accounts or keys. When you want local AI commits or built-in chat, Tylos detects a running Ollama server automatically or bootstraps a Vulkan and CPU llama-server sidecar with one-click GGUF downloads.
+            </p>
+          </details>
+
+          <details class="faq-tile" name="tylos-faq" data-reveal>
+            <summary class="faq-tile__q">
+              <span>Which agents run in Mission Control?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-tile__a">
+              Tylos includes built-in Tier&nbsp;1 ACP profiles for Claude Code, Codex, Gemini CLI, OpenCode, and Agy, plus Tier&nbsp;2 managed ConPTY profiles for interactive terminal agents such as Aider. You can also register custom bring-your-own-server profiles in settings.toml alongside external MCP servers.
+            </p>
+          </details>
+
+          <details class="faq-tile" name="tylos-faq" data-reveal>
+            <summary class="faq-tile__q">
+              <span>How do worktrees stay fast on Windows?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-tile__a">
+              Instead of deep-copying node_modules or virtual environments into every task branch, Tylos creates NTFS directory junctions for dependency folders and copies only environment files. When you archive or prune a worktree, Tylos unlinks each junction first so base directories are never deleted recursively.
+            </p>
+          </details>
+
+          <details class="faq-tile" name="tylos-faq" data-reveal>
+            <summary class="faq-tile__q">
+              <span>Can I keep my VS Code shortcuts?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-tile__a">
+              Yes. Tylos opens .code-workspace, .sublime-project, and .tylos-workspace files directly. Familiar shortcuts including Ctrl+P, Ctrl+Shift+F, Ctrl+D multi-cursor, F12 go-to-definition, and F5 debugging work out of the box and can be overridden in TOML settings.
+            </p>
+          </details>
+
+          <details class="faq-tile" name="tylos-faq" data-reveal>
+            <summary class="faq-tile__q">
+              <span>Do agents survive closing the window?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-tile__a">
+              When the background daemon tylosd is enabled, agent sessions persist behind a Windows Named Pipe or Unix domain socket rather than inside the GUI process. You can close the editor, inspect or steer running tasks from the terminal via tylos task list, and reconnect later without losing scrollback.
+            </p>
+          </details>
+
+          <details class="faq-tile" name="tylos-faq" data-reveal>
+            <summary class="faq-tile__q">
+              <span>When are macOS and Linux builds coming?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-tile__a">
+              Tylos launches first on Windows x64 with zero-setup Portable builds ready to download on this page today. Native macOS and Linux desktop packages are in active development on the same Rust and GPUI engine, including Unix domain socket support for tylosd.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 7: FOOTER: A footer of tiles -->
+  <footer class="site-footer" aria-label="Footer">
+    <div class="footer-board">
+      <div class="f-tile f-tile--statement" data-reveal>
+        <p class="f-statement">Named for Aristotle’s Telos, spelled with a y for typing and type-safety.</p>
+        <p class="f-legal small muted">Tylos Desktop, Release 0.1.0</p>
+      </div>
+
+      <div class="f-tile f-tile--nav" data-reveal>
+        <ul class="f-nav-list">
+          <li><a class="link" href="#workspace">Workspace</a></li>
+          <li><a class="link" href="#memory">Memory Budget</a></li>
+          <li><a class="link" href="#architecture">Architecture</a></li>
+          <li><a class="link" href="#compare">Comparison</a></li>
+          <li><a class="link" href="download/">Download</a></li>
+          <li><a class="link" href="#faq">Questions</a></li>
+        </ul>
+      </div>
+
+      <div class="f-tile f-tile--specs" data-reveal>
+        <p class="f-spec-line">Windows x64</p>
+        <p class="f-spec-line">DirectX &amp; GPUI</p>
+        <p class="f-spec-line">120 FPS native</p>
+        <p class="f-spec-line muted">30+ grammars</p>
+      </div>
+
+      <div class="f-tile f-tile--credits" data-reveal>
+        <p class="f-cli-note"><code>tylos daemon status --json</code></p>
+        <p class="credits small">
+          Pictures: <a class="link" href="https://commons.wikimedia.org/wiki/File:Black_and_white_facade_(Unsplash).jpg">“Black and white facade”</a> by Osman Rana (<a class="link" href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>), <a class="link" href="https://commons.wikimedia.org/wiki/File:Black-and-white-architecture_(24031268980).jpg">“Black-and-white-architecture”</a> by Pixel.la (<a class="link" href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>), <a class="link" href="https://commons.wikimedia.org/w/index.php?curid=71318186">“Shades Lisbon”</a> by Stephan (<a class="link" href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/">CC0</a>), and <a class="link" href="https://commons.wikimedia.org/w/index.php?curid=139784707">“Concrete”</a> by Diego Torres Silvestre (<a class="link" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), via Wikimedia Commons.
+        </p>
+      </div>
+
+      <div class="f-tile f-tile--wordmark" data-reveal>
+        <span class="f-wordmark" aria-hidden="true">TYLOS</span>
+      </div>
+
+      <a class="f-tile f-tile--cta" href="download/" data-reveal>
+        <span class="f-cta-label">Download Tylos</span>
+        <svg class="f-cta-arrow" width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+          <path d="M12 28H44M44 28L30 14M44 28L30 42" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"/>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="release-config.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

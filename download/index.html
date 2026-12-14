@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f4f6">
+  <title>Download Tylos — Windows, macOS &amp; Linux</title>
+  <meta name="description" content="Download Tylos, the native Rust & GPUI code editor and multi-agent worktree orchestrator, for Windows (.exe / Portable .zip), macOS (Apple Silicon & Intel .dmg), and Linux (AppImage, .deb, .tar.gz).">
+  <link rel="icon" href="../assets/tylos.ico" sizes="any">
+  <link rel="icon" href="../assets/tylos-logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="download.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header wrap">
+    <nav class="site-nav" aria-label="Primary">
+      <a class="brand" href="../" aria-label="Tylos home">
+        <img src="../assets/tylos-logo.png" width="28" height="28" alt="" decoding="async">
+        <span>Tylos</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a class="link" href="../#workspace">Workspace</a></li>
+        <li><a class="link" href="../#architecture">Architecture</a></li>
+        <li><a class="link" href="#platforms">All Platforms</a></li>
+        <li><a class="link" href="#verify">Checksums</a></li>
+        <li><a class="link" href="#faq">Questions</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="button nav-cta" href="#platforms">Installers</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer__top wrap">
+      <span class="brand">
+        <img src="../assets/tylos-logo.png" width="28" height="28" alt="" decoding="async">
+        <span>Tylos</span>
+      </span>
+      <button class="menu-btn" type="button" data-close-drawer>Close</button>
+    </div>
+    <ul class="mobile-drawer__list wrap">
+      <li><a href="../" data-close-drawer>Overview</a></li>
+      <li><a href="#platforms" data-close-drawer>All Platforms</a></li>
+      <li><a href="#verify" data-close-drawer>Checksums &amp; Notes</a></li>
+      <li><a href="#faq" data-close-drawer>Questions</a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+    <!-- HERO: OS-detected primary download paired with live CLI installer stage -->
+    <section class="hero dl-hero wrap" id="top" aria-labelledby="dl-hero-title">
+      <div class="hero__grid grid">
+        <div class="hero__copy">
+          <p class="dl-kicker nums" id="dl-version-line" data-load style="--d:120ms">
+            Release v0.1.0 · Native Rust &amp; GPUI Desktop
+          </p>
+          <h1 id="dl-hero-title" class="display lines">
+            <span class="line"><span data-line style="--i:0">DOWNLOAD</span></span>
+            <span class="line"><span data-line style="--i:1">TYLOS IDE</span></span>
+          </h1>
+          <p class="hero__sub lead" id="dl-hero-sub" data-load style="--d:300ms">
+            Native Rust and GPUI binaries for Windows, macOS, and Linux — with isolated Git worktrees and multi-agent Mission Control.
+          </p>
+
+          <div class="hero__actions" data-load style="--d:400ms">
+            <a class="button" id="primary-dl-btn" href="../downloads/Tylos-Portable-win64.zip" download="Tylos-Portable-win64.zip">
+              Download for Windows (x64)
+            </a>
+            <button type="button" class="dl-ghost-btn" id="primary-sha-btn" data-copy="53403863ee061a7c1c1bb03bab377e48aad368209a3ea98c617d194b5289aeac">
+              Copy SHA-256
+            </button>
+            <a class="link-plain hero__secondary" href="#platforms">All platforms</a>
+          </div>
+
+          <p class="hero__meta small muted nums" id="primary-dl-meta" data-load style="--d:480ms">
+            Detected Windows (x64) · Portable ZIP 13.7&nbsp;MB · Zero UAC, zero Electron.
+          </p>
+          <p class="dl-live-feedback small" id="primary-dl-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="hero__stage-wrap" data-load style="--d:200ms">
+          <div class="hero__stage dl-hero__stage">
+            <div class="ui-fragment ui-installer" data-ui data-ui-theme="obsidian" aria-label="Quick terminal installation commands">
+              <div class="ui-topbar">
+                <div class="ui-tabs" role="tablist" aria-label="Terminal installer method">
+                  <button type="button" class="ui-tab" role="tab" aria-selected="true" data-cli-tab="windows">PowerShell</button>
+                  <button type="button" class="ui-tab" role="tab" aria-selected="false" data-cli-tab="macos">macOS</button>
+                  <button type="button" class="ui-tab" role="tab" aria-selected="false" data-cli-tab="linux">Linux</button>
+                </div>
+                <button type="button" class="ui-copy-inline" id="cli-copy-btn">Copy</button>
+              </div>
+
+              <div class="ui-cli-panel" data-cli-panel="windows">
+                <div class="ui-breadcrumb">Windows 10 / 11 x64 · Zero Administrator prompt (HKCU)</div>
+                <pre class="ui-code"><code id="cli-cmd-windows"><span class="tok-fn">PS&gt;</span> irm https://tylos.vercel.app/install.ps1 | iex</code></pre>
+                <div class="ui-cli-alt">
+                  <span class="ui-cli-label">Or via WinGet (after publication):</span>
+                  <code id="cli-alt-windows">winget install Tylos.Tylos</code>
+                </div>
+              </div>
+
+              <div class="ui-cli-panel" data-cli-panel="macos" hidden>
+                <div class="ui-breadcrumb">macOS 12+ · Apple Silicon (arm64) &amp; Intel (x64)</div>
+                <pre class="ui-code"><code id="cli-cmd-macos"><span class="tok-fn">$</span> curl -fsSL https://tylos.vercel.app/install.sh | sh</code></pre>
+                <div class="ui-cli-alt">
+                  <span class="ui-cli-label">Or via Homebrew Cask:</span>
+                  <code id="cli-alt-macos">brew install --cask tylos</code>
+                </div>
+              </div>
+
+              <div class="ui-cli-panel" data-cli-panel="linux" hidden>
+                <div class="ui-breadcrumb">Ubuntu, Debian, Fedora, Arch · Wayland / X11 + Vulkan</div>
+                <pre class="ui-code"><code id="cli-cmd-linux"><span class="tok-fn">$</span> curl -fsSL https://tylos.vercel.app/install.sh | sh</code></pre>
+                <div class="ui-cli-alt">
+                  <span class="ui-cli-label">Debian / Ubuntu native package:</span>
+                  <code id="cli-alt-linux">sudo apt install ./Tylos-linux-x64.deb</code>
+                </div>
+              </div>
+
+              <div class="ui-gate ui-cli-foot">
+                <div class="ui-gate__head">
+                  <span class="ui-gate__agent">Included in every build</span>
+                  <span class="ui-gate__branch nums" id="cli-release-tag">v0.1.0</span>
+                </div>
+                <p class="ui-cli-includes">
+                  <code>tylos</code> desktop IDE · <code>tylosd</code> persistent agent daemon · <code>tylos-cli</code> headless CI &amp; MCP server
+                </p>
+                <p class="ui-gate__status" id="cli-copy-status" aria-live="polite">
+                  Automatic SHA-256 verification before installation.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL PLATFORMS MATRIX (Windows, macOS, Linux) -->
+    <section class="section dl-matrix-section wrap" id="platforms" aria-labelledby="platforms-title">
+      <div class="dl-matrix-head" data-reveal>
+        <div>
+          <h2 id="platforms-title" class="head">Installers for every OS</h2>
+          <p class="dl-matrix-lead muted">
+            Pick a native installer or self-contained archive. Every package bundles the GPU desktop editor, persistent background daemon, and headless CLI.
+          </p>
+        </div>
+
+        <div class="dl-os-filter" role="tablist" aria-label="Filter downloads by operating system">
+          <button type="button" class="dl-filter-btn" role="tab" aria-selected="true" data-os-filter="all">All Platforms</button>
+          <button type="button" class="dl-filter-btn" role="tab" aria-selected="false" data-os-filter="windows">Windows</button>
+          <button type="button" class="dl-filter-btn" role="tab" aria-selected="false" data-os-filter="macos">macOS</button>
+          <button type="button" class="dl-filter-btn" role="tab" aria-selected="false" data-os-filter="linux">Linux</button>
+        </div>
+      </div>
+
+      <div class="dl-source-banner" id="dl-source-banner" hidden>
+        <p class="small" id="dl-source-banner-text"></p>
+      </div>
+
+      <!-- Platform groups rendered & hydrated by download.js -->
+      <div class="dl-groups" id="dl-groups">
+        <noscript>
+          <div class="dl-group">
+            <div class="dl-group__head">
+              <h3>Windows</h3>
+              <span class="small muted">Windows 10 &amp; 11 x64</span>
+            </div>
+            <div class="dl-row">
+              <div class="dl-row__info">
+                <span class="dl-row__title">Windows Portable Archive (.zip)</span>
+                <span class="dl-row__desc small muted">Self-contained Windows x64 build. Extract anywhere and run tylos.exe.</span>
+              </div>
+              <div class="dl-row__meta nums small">13.7 MB</div>
+              <div class="dl-row__actions">
+                <a class="button" href="../downloads/Tylos-Portable-win64.zip" download="Tylos-Portable-win64.zip">Download ZIP</a>
+              </div>
+            </div>
+          </div>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- DARK FIELD: Checksums, Verification & Release Notes -->
+    <section class="stats-field dl-verify-field" id="verify" aria-labelledby="verify-title">
+      <div class="wrap dl-verify-inner">
+        <div class="grid dl-verify-grid">
+          <div class="dl-verify-col" data-reveal>
+            <h2 id="verify-title" class="head">Verify every download</h2>
+            <p class="dl-verify-lead">
+              Every GitHub Release publishes a SHA-256 checksum manifest alongside a machine-readable release feed consumed by Tylos’s built-in updater.
+            </p>
+            <div class="dl-verify-links">
+              <a class="button button--paper" id="verify-manifest-link" href="../releases/latest.json">Inspect latest.json</a>
+              <a class="link-plain dl-verify-ext" id="verify-github-link" href="#platforms">GitHub Releases</a>
+            </div>
+            <figure class="dl-verify-plate drift-frame">
+              <img class="drift-img" src="../assets/black-and-white-architecture-24031268980.jpg" width="1920" height="1280" alt="Curved brushed stainless steel architectural panels in monochrome light" loading="lazy" decoding="async">
+            </figure>
+          </div>
+
+          <div class="dl-verify-panel" data-reveal>
+            <div class="ui-fragment" data-ui data-ui-theme="obsidian">
+              <div class="ui-ev-bar">
+                <span>SHA-256 Verification Commands</span>
+                <span class="nums" id="verify-tag-badge">v0.1.0</span>
+              </div>
+              <pre class="ui-code"><code><span class="tok-kw"># Windows (PowerShell)</span>
+<span class="tok-fn">Get-FileHash</span> .\Tylos-Setup-x64.exe -Algorithm SHA256
+
+<span class="tok-kw"># macOS</span>
+<span class="tok-fn">shasum</span> -a 256 Tylos-macos-arm64.dmg
+
+<span class="tok-kw"># Linux</span>
+<span class="tok-fn">sha256sum</span> -c SHA256SUMS.txt --ignore-missing</code></pre>
+            </div>
+            <figure class="dl-verify-plate dl-verify-plate--wide drift-frame">
+              <img class="drift-img" src="../assets/concrete-42816801314.jpg" width="1920" height="1440" alt="Monolithic concrete towers framed against high-contrast clouds" loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </div>
+
+        <div class="dl-notes-block" data-reveal>
+          <div class="dl-notes-head">
+            <h3 class="dl-notes-title" id="release-notes-heading">Release Notes · v0.1.0</h3>
+            <span class="small nums" id="release-notes-date"></span>
+          </div>
+          <div class="dl-notes-body" id="release-notes-body">
+            <p>Loading release changelog…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ: Distribution, SmartScreen, Gatekeeper, Updates -->
+    <section class="section faq wrap" id="faq" aria-labelledby="dl-faq-title">
+      <div class="grid faq__grid">
+        <div class="faq__head-col">
+          <h2 id="dl-faq-title" class="head faq__sticky" data-reveal>Installation notes</h2>
+        </div>
+
+        <div class="faq__list">
+          <details class="faq-tile" name="dl-faq" open data-reveal>
+            <summary class="faq-tile__q">
+              <span>Windows Setup (.exe) vs Portable (.zip) — which should I choose?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-tile__a">
+              Choose <strong>Windows Setup (.exe)</strong> for daily development: it installs silently into <code>%LOCALAPPDATA%\Programs\Tylos</code> with zero Administrator/UAC prompt, adds <code>tylos</code> and <code>tylos-cli</code> to your User PATH, and registers <strong>Open with Tylos</strong> in Windows Explorer for folders, folder backgrounds, and files. Choose <strong>Portable (.zip)</strong> if you want to carry Tylos on a USB drive or test side-by-side without touching registry entries.
+            </p>
+          </details>
+
+          <details class="faq-tile" name="dl-faq" data-reveal>
+            <summary class="faq-tile__q">
+              <span>What if Windows SmartScreen or macOS Gatekeeper warns on first launch?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-tile__a">
+              Early open-source releases built directly on GitHub Actions may not carry a paid EV/Apple Developer certificate yet. Always verify the downloaded file’s SHA-256 hash against <code>SHA256SUMS.txt</code> first. On Windows, click <em>More info → Run anyway</em>. On macOS, right-click <code>Tylos.app</code> → <em>Open</em> (or run <code>xattr -dr com.apple.quarantine /Applications/Tylos.app</code>).
+            </p>
+          </details>
+
+          <details class="faq-tile" name="dl-faq" data-reveal>
+            <summary class="faq-tile__q">
+              <span>How do I enable “Open with Tylos” in right-click menus later?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-tile__a">
+              Inside Tylos, open <strong>Settings → General → Windows Explorer ('Open with Tylos')</strong> and click <strong>Enable</strong> (or <strong>Update Path</strong> if you moved the portable folder). You can also toggle it anytime from terminal via <code>tylos shell-integration install</code> or <code>uninstall</code>.
+            </p>
+          </details>
+
+          <details class="faq-tile" name="dl-faq" data-reveal>
+            <summary class="faq-tile__q">
+              <span>How do updates work once Tylos is installed?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-tile__a">
+              Open <strong>Settings → General → Check for Updates</strong> (or run <code>tylos update</code> in terminal). Tylos queries the latest release manifest without silently modifying files in the background, then opens the exact installer matching your OS and CPU architecture.
+            </p>
+          </details>
+
+          <details class="faq-tile" name="dl-faq" data-reveal>
+            <summary class="faq-tile__q">
+              <span>What are the minimum Linux GPU &amp; desktop requirements?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-tile__a">
+              Tylos renders directly through Vulkan on GPUI under Wayland or X11. Install your distribution’s Vulkan loader (<code>libvulkan1</code> / Mesa Vulkan drivers) and <code>libxkbcommon0</code>. The <code>.deb</code> package declares these dependencies automatically.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Footer">
+    <div class="footer-board">
+      <div class="f-tile f-tile--statement" data-reveal>
+        <p class="f-statement">Named for Aristotle’s Telos, spelled with a y for typing and type-safety.</p>
+        <p class="f-legal small muted" id="footer-release-label">Tylos Desktop, Release v0.1.0</p>
+      </div>
+
+      <div class="f-tile f-tile--nav" data-reveal>
+        <ul class="f-nav-list">
+          <li><a class="link" href="../">Overview</a></li>
+          <li><a class="link" href="../#workspace">Workspace</a></li>
+          <li><a class="link" href="../#architecture">Architecture</a></li>
+          <li><a class="link" href="#platforms">All Platforms</a></li>
+          <li><a class="link" href="#verify">Checksums</a></li>
+          <li><a class="link" href="#faq">Questions</a></li>
+        </ul>
+      </div>
+
+      <div class="f-tile f-tile--specs" data-reveal>
+        <p class="f-spec-line">Windows x64</p>
+        <p class="f-spec-line">macOS arm64 &amp; x64</p>
+        <p class="f-spec-line">Linux AppImage &amp; .deb</p>
+        <p class="f-spec-line muted">SHA-256 verified</p>
+      </div>
+
+      <div class="f-tile f-tile--credits" data-reveal>
+        <p class="f-cli-note">tylos update --json</p>
+        <p class="credits small">
+          Distributed via GitHub Releases CDN and Vercel edge hosting. Zero telemetry, zero Electron runtime, MIT licensed. Pictures via Wikimedia Commons (CC0 / CC BY 2.0).
+        </p>
+      </div>
+
+      <div class="f-tile f-tile--wordmark" data-reveal>
+        <span class="f-wordmark" aria-hidden="true">TYLOS</span>
+      </div>
+
+      <a class="f-tile f-tile--cta" id="footer-dl-cta" href="#top" data-reveal>
+        <span class="f-cta-label" id="footer-dl-label">Back to Downloads</span>
+        <svg class="f-cta-arrow" width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+          <path d="M12 28H44M44 28L30 14M44 28L30 42" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"/>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../release-config.js" defer></script>
+  <script src="download.js" defer></script>
+</body>
+</html>

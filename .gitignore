@@ -1,0 +1,8 @@
+.taste-skill/
+.impeccable/
+.vercel/
+.DS_Store
+Thumbs.db
+*.log
+
+.vercel
