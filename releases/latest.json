@@ -4,7 +4,7 @@
   "published_at": "2026-12-14T00:00:00Z",
   "github_repo": "ThanhLoc1964/Tylos",
   "notes_url": "https://github.com/ThanhLoc1964/Tylos/releases",
-  "download_page_url": "https://tylos-web.vercel.app/download",
+  "download_page_url": "https://tylos.locchomchia.io.vn/download",
   "checksums_url": "",
   "summary": "Tylos v0.1.0 — Native Rust & GPUI Multi-Agent IDE with Mission Control, Isolated Worktrees, Background Jobs Manager & Explorer Integration",
   "body": "- Native Rust + GPUI desktop editor starting in under 150 ms with 40–80 MB idle RAM\n- Multi-agent Mission Control supporting ACP (Antigravity, Claude Code, Codex, Gemini CLI), ConPTY terminals, and Native AI\n- Background Jobs Manager with live GPU ANSI terminals, auto localhost URL detection, and Fix with AI\n- Settings & Agent Studio (6 tabs), persistent Memory, Rules/Skills, Lifecycle Hooks, and Embedded IDE MCP Server (`tylos mcp-serve`)\n- Windows Explorer right-click `Open with Tylos` integration (folders, folder backgrounds & files)",
