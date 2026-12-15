@@ -17,7 +17,7 @@
       fallbackManifestUrl: '/releases/latest.json',
       homebrewTap: '',
       wingetId: 'Tylos.Tylos',
-      fallbackVersion: '0.1.0',
+      fallbackVersion: '0.2.0',
     },
     window.TYLOS_RELEASE_CONFIG || {}
   );

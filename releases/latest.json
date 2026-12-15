@@ -1,13 +1,13 @@
 {
-  "version": "0.1.0",
-  "tag": "v0.1.0",
-  "published_at": "2026-12-14T00:00:00Z",
+  "version": "0.2.0",
+  "tag": "v0.2.0",
+  "published_at": "2026-12-15T03:25:00Z",
   "github_repo": "ThanhLoc1964/Tylos",
-  "notes_url": "https://github.com/ThanhLoc1964/Tylos/releases",
+  "notes_url": "https://github.com/ThanhLoc1964/Tylos/releases/tag/v0.2.0",
   "download_page_url": "https://tylos.locchomchia.io.vn/download",
-  "checksums_url": "",
-  "summary": "Tylos v0.1.0 — Native Rust & GPUI Multi-Agent IDE with Mission Control, Isolated Worktrees, Background Jobs Manager & Explorer Integration",
-  "body": "- Native Rust + GPUI desktop editor starting in under 150 ms with 40–80 MB idle RAM\n- Multi-agent Mission Control supporting ACP (Antigravity, Claude Code, Codex, Gemini CLI), ConPTY terminals, and Native AI\n- Background Jobs Manager with live GPU ANSI terminals, auto localhost URL detection, and Fix with AI\n- Settings & Agent Studio (6 tabs), persistent Memory, Rules/Skills, Lifecycle Hooks, and Embedded IDE MCP Server (`tylos mcp-serve`)\n- Windows Explorer right-click `Open with Tylos` integration (folders, folder backgrounds & files)",
+  "checksums_url": "https://github.com/ThanhLoc1964/Tylos/releases/latest/download/SHA256SUMS.txt",
+  "summary": "Tylos v0.2.0 — Native GitLab & GitHub CI/CD Pipelines with 1-Click Deploy, Multi-Terminal Sidebar & Tab Fix, Friendly Git Sync UX & Orca Productivity Suite",
+  "body": "- Native GitLab (cloud & self-hosted) + GitHub Actions CI/CD Pipelines, Merge Requests, live ANSI job logs, and 1-click manual Deploy / Retry / Cancel actions\n- VS Code / GitHub Desktop-style Source Control UX: friendly inline Git error recovery banners (`Pull & Push`, `Pull Rebase`, `Publish Branch`, `Stash, Pull & Restore`), smart `Sync Changes` / `Pull` / `Push` primary CTA, and clean Commit vs Push feedback\n- Multi-Terminal UX overhaul: compact smart tab labels, scrollable tab bar, VS Code-style right-side `TERMINALS` sidebar with split/close, and dedicated Terminal key context fixing `Tab` autocomplete & `Ctrl+C`\n- Orca-inspired productivity suite: Universal Jump Palette (`Ctrl+Alt+J`), SQLite FTS5 full-text chat history search, Resource & Dev Port Manager, Floating Mini Dashboard (`Ctrl+Alt+D`), Keep-Awake & OS notifications, and Agent CLI updater\n- Complete Antigravity / Codex / Claude chat history, plans, reasoning & artifact restoration without truncation, plus ACP first-prompt startup fix",
   "assets": [
     {
       "id": "windows-x64-installer",
@@ -18,11 +18,11 @@
       "detail": "Per-user Inno Setup (zero UAC). Installs tylos, tylosd, tylos-cli, User PATH, and Explorer right-click 'Open with Tylos'.",
       "requirements": "Windows 10 / 11 x64 · DirectX 11+",
       "filename": "Tylos-Setup-x64.exe",
-      "url": "",
+      "url": "https://github.com/ThanhLoc1964/Tylos/releases/latest/download/Tylos-Setup-x64.exe",
       "sha256": "",
       "size_bytes": 0,
       "recommended": true,
-      "available": false
+      "available": true
     },
     {
       "id": "windows-x64-portable",
@@ -33,9 +33,9 @@
       "detail": "Extract anywhere and run tylos.exe directly. Includes zero-UAC self-contained binary with no Electron or WebView2 dependency.",
       "requirements": "Windows 10 / 11 x64 · DirectX 11+",
       "filename": "Tylos-Portable-win64.zip",
-      "url": "/downloads/Tylos-Portable-win64.zip",
-      "sha256": "53403863ee061a7c1c1bb03bab377e48aad368209a3ea98c617d194b5289aeac",
-      "size_bytes": 14367468,
+      "url": "https://github.com/ThanhLoc1964/Tylos/releases/latest/download/Tylos-Portable-win64.zip",
+      "sha256": "",
+      "size_bytes": 0,
       "recommended": false,
       "available": true
     },
@@ -48,11 +48,11 @@
       "detail": "Native Metal GPUI Tylos.app for M1, M2, M3 & M4 Macs. Bundles tylos, tylosd daemon (Unix socket) and tylos-cli.",
       "requirements": "macOS 12 Monterey or newer · Apple Silicon",
       "filename": "Tylos-macos-arm64.dmg",
-      "url": "",
+      "url": "https://github.com/ThanhLoc1964/Tylos/releases/latest/download/Tylos-macos-arm64.dmg",
       "sha256": "",
       "size_bytes": 0,
       "recommended": true,
-      "available": false
+      "available": true
     },
     {
       "id": "macos-x64-dmg",
@@ -63,11 +63,11 @@
       "detail": "Native x86_64 Tylos.app disk image for Intel-based Macs. Bundles tylos, tylosd daemon and tylos-cli.",
       "requirements": "macOS 12 Monterey or newer · Intel x64",
       "filename": "Tylos-macos-x64.dmg",
-      "url": "",
+      "url": "https://github.com/ThanhLoc1964/Tylos/releases/latest/download/Tylos-macos-x64.dmg",
       "sha256": "",
       "size_bytes": 0,
       "recommended": false,
-      "available": false
+      "available": true
     },
     {
       "id": "linux-x64-appimage",
@@ -78,11 +78,11 @@
       "detail": "Single executable working across Ubuntu, Fedora, Arch, NixOS and Debian with native Vulkan / Wayland / X11 rendering.",
       "requirements": "x86_64 Linux · Vulkan · glibc 2.35+",
       "filename": "Tylos-linux-x64.AppImage",
-      "url": "",
+      "url": "https://github.com/ThanhLoc1964/Tylos/releases/latest/download/Tylos-linux-x64.AppImage",
       "sha256": "",
       "size_bytes": 0,
       "recommended": true,
-      "available": false
+      "available": true
     },
     {
       "id": "linux-x64-deb",
@@ -93,11 +93,11 @@
       "detail": "Native APT package installing tylos, tylosd and tylos-cli into /usr/bin plus desktop launcher entry and application icon.",
       "requirements": "Ubuntu 22.04+ / Debian 12+ · amd64",
       "filename": "Tylos-linux-x64.deb",
-      "url": "",
+      "url": "https://github.com/ThanhLoc1964/Tylos/releases/latest/download/Tylos-linux-x64.deb",
       "sha256": "",
       "size_bytes": 0,
       "recommended": false,
-      "available": false
+      "available": true
     },
     {
       "id": "linux-x64-tarball",
@@ -108,11 +108,11 @@
       "detail": "Self-contained archive with tylos, tylosd, tylos-cli and an install-local.sh helper for ~/.local/bin.",
       "requirements": "x86_64 Linux · Vulkan",
       "filename": "Tylos-linux-x64.tar.gz",
-      "url": "",
+      "url": "https://github.com/ThanhLoc1964/Tylos/releases/latest/download/Tylos-linux-x64.tar.gz",
       "sha256": "",
       "size_bytes": 0,
       "recommended": false,
-      "available": false
+      "available": true
     }
   ]
 }

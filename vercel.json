@@ -12,6 +12,11 @@
       "source": "/downloads",
       "destination": "/download",
       "permanent": false
+    },
+    {
+      "source": "/downloads/Tylos-Portable-win64.zip",
+      "destination": "https://github.com/ThanhLoc1964/Tylos/releases/latest/download/Tylos-Portable-win64.zip",
+      "permanent": false
     }
   ],
   "headers": [

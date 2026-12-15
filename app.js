@@ -303,6 +303,14 @@
       if (heroDlMeta && release.tag) {
         heroDlMeta.textContent = `Release ${release.tag} · Windows (.exe & .zip), macOS (.dmg arm64/x64), Linux (AppImage & .deb) — zero Electron.`;
       }
+      const bandPortableNote = document.getElementById('band-portable-note');
+      if (bandPortableNote && release.tag) {
+        bandPortableNote.textContent = `Windows 10 or 11 x64, DirectX 11+, Release ${release.tag}.`;
+      }
+      const homeFooterLabel = document.getElementById('home-footer-release-label');
+      if (homeFooterLabel && release.tag) {
+        homeFooterLabel.textContent = `Tylos Desktop, Release ${release.tag}`;
+      }
     }).catch(() => {
       selectDlTab('portable');
     });
